@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en">
+    <head>
+    <meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+    <title>QuizMaster</title><link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header><a class="logo" onclick="page('home')">🟣 QuizMaster</a>
+    <nav><a onclick="page('home')">Home</a><a onclick="page('library')">Explore Quizzes</a>
+        <a onclick="guard('create')">Create Quiz</a></nav><div id="account"></div></header>
+<main>
+<section id="home" class="view"><div class="hero"><div><small>LEARN SOMETHING NEW TODAY</small><h1>Challenge your mind.<br><em>One quiz at a time.</em></h1><p>Create quizzes, explore topics you love, and test your knowledge.</p><button onclick="page('library')">Explore quizzes →</button> <button class="light" onclick="guard('create')">Create a quiz</button></div><div class="art">🧠<h2>Ready to test your knowledge?</h2><p>Pick a topic and see how much you know.</p>✨</div></div><h2 class="center">What would you like to do?</h2><div class="tiles"><article><h2>✍️ Create a quiz</h2><p>Add questions, four options, and select the correct answers.</p><a onclick="guard('create')">Start creating →</a></article><article><h2>🚀 Take a quiz</h2><p>Explore quizzes and test your knowledge.</p><a onclick="page('library')">Find a quiz →</a></article><article><h2>📊 Track progress</h2><p>See your attempts and previous scores.</p><a onclick="guard('dashboard')">My dashboard →</a></article></div></section>
+<section id="library" class="view"><h1>Explore quizzes</h1><p>Find a challenge, learn something, and have fun.</p><div class="toolbar"><input id="search" placeholder="Search quizzes..." oninput="list()"><select id="filter" onchange="list()"><option value="">All categories</option><option>Technology</option><option>Science</option><option>General Knowledge</option><option>Mathematics</option><option>History</option><option>Other</option></select></div><div id="quizzes" class="tiles"></div></section>
+<section id="create" class="view"><h1>Create your quiz</h1><form id="createForm" class="panel"><label>Quiz title<input id="title" required maxlength="70" placeholder="e.g. JavaScript Fundamentals"></label><label>Description<textarea id="description" required placeholder="What will people learn?"></textarea></label><label>Category<select id="category"><option>Technology</option><option>Science</option><option>General Knowledge</option><option>Mathematics</option><option>History</option><option>Other</option></select></label><h2>Questions <span id="count"></span></h2><div id="builder"></div><button type="button" class="light" onclick="addQuestion()">＋ Add question</button><button>Publish quiz →</button></form></section>
+<section id="play" class="view"><div id="playArea" class="panel"></div></section><section id="result" class="view"><div id="resultArea" class="panel"></div></section><section id="dashboard" class="view"><h1>My dashboard</h1><div id="dash" class="panel"></div></section>
+<section id="auth" class="view"><form id="authForm" class="panel auth"><h1 id="authTitle">Welcome back</h1><p id="authDesc">Log in to continue.</p><label id="nameWrap">Full name<input id="name" placeholder="Your name"></label><label>Email<input id="email" type="email" required placeholder="you@example.com"></label><label>Password<input id="password" type="password" required minlength="6" placeholder="At least 6 characters"></label><p id="error" class="error"></p><button id="authButton">Log in</button><button type="button" class="light" onclick="authMode=authMode==='login'?'register':'login';authUI()">Switch to <span id="switchText">create account</span></button></form></section>
+</main>
+<footer>QuizMaster · Made for curious minds · CodSoft Level 2 Task 2</footer>
+<script src="script.js"></script></body></html>
